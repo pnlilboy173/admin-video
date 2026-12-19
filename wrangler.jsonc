@@ -1,0 +1,13 @@
+{
+  "name": "video-admin",
+  "main": "./worker.js",
+  "compatibility_date": "2026-12-19",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "STORAGE_LIMIT_GB": "50"
+  }
+}
