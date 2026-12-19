@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>List Video — Video Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="8,5 19,12 8,19"></polygon>
+          </svg>
+        </span>
+        <span>Video Admin</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          Dashboard
+        </a>
+        <a href="/list-video.html" class="nav-item active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="15" height="14" rx="2"></rect>
+            <polygon points="17,9 22,6 22,18 17,15"></polygon>
+          </svg>
+          List Video
+        </a>
+        <a id="navRoles" href="/roles.html" class="nav-item" style="display: none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          Phân Quyền
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span id="sidebarRoleBadge" class="role-chip">Role: ...</span>
+        <button id="logoutBtn" class="btn btn-outline btn-sm" style="width: 100%;">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Mở menu">☰</button>
+          <h1 class="topbar-title">List Video</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="user-pill">
+            <span id="topbarAvatar" class="avatar">A</span>
+            <span id="topbarUser">Đang tải...</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="card">
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <input
+                type="text"
+                id="searchInput"
+                class="form-control search-input"
+                placeholder="Tìm kiếm tiêu đề video..."
+              />
+              <select id="categoryFilter" class="form-control filter-select">
+                <option value="">Tất cả danh mục</option>
+              </select>
+            </div>
+            <button id="addVideoBtn" class="btn btn-primary" type="button">+ Thêm video</button>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 72px;">id</th>
+                  <th>title</th>
+                  <th style="width: 120px;">thumbnail</th>
+                  <th style="width: 130px;">views</th>
+                  <th style="width: 160px;">action</th>
+                </tr>
+              </thead>
+              <tbody id="videosTableBody">
+                <tr>
+                  <td colspan="5" class="empty-state">Đang tải danh sách video...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pagination-bar">
+            <div id="paginationInfo" class="pagination-info">--</div>
+            <div id="paginationBtns" class="pagination-btns"></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Add / Edit Video -->
+  <div id="videoModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="videoModalTitle" class="modal-title">Thêm video mới</h2>
+        <button type="button" class="modal-close" data-close="videoModal" aria-label="Đóng">&times;</button>
+      </div>
+      <form id="videoForm">
+        <div class="modal-body">
+          <input type="hidden" id="videoId" />
+          <div class="form-group">
+            <label class="form-label" for="videoTitle">Tiêu đề (title) *</label>
+            <input class="form-control" type="text" id="videoTitle" required placeholder="Nhập tiêu đề video" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="videoThumbnail">Thumbnail URL</label>
+            <input class="form-control" type="text" id="videoThumbnail" placeholder="https://picsum.photos/seed/new/320/180" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="videoCategory">Danh mục</label>
+              <select class="form-control" id="videoCategory">
+                <option value="">-- Chọn danh mục --</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="videoViews">Lượt xem (views)</label>
+              <input class="form-control" type="number" id="videoViews" min="0" value="0" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="videoSize">Dung lượng (MB)</label>
+              <input class="form-control" type="number" step="0.1" id="videoSize" min="0" value="120" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="videoStatus">Trạng thái</label>
+              <select class="form-control" id="videoStatus">
+                <option value="PUBLISHED">PUBLISHED</option>
+                <option value="DRAFT">DRAFT</option>
+                <option value="HIDDEN">HIDDEN</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="videoDescription">Mô tả</label>
+            <textarea class="form-control" id="videoDescription" placeholder="Mô tả ngắn về video..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close="videoModal">Hủy</button>
+          <button type="submit" id="saveVideoBtn" class="btn btn-primary">Lưu video</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Confirm Delete -->
+  <div id="deleteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2 id="deleteModalTitle" class="modal-title">Xác nhận xóa</h2>
+        <button type="button" class="modal-close" data-close="deleteModal" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Bạn có chắc muốn xóa video <strong id="deleteVideoName"></strong> khỏi cơ sở dữ liệu SQLite?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close="deleteModal">Hủy</button>
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Xóa video</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/videos.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phân Quyền — Video Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="8,5 19,12 8,19"></polygon>
+          </svg>
+        </span>
+        <span>Video Admin</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          Dashboard
+        </a>
+        <a href="/list-video.html" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="15" height="14" rx="2"></rect>
+            <polygon points="17,9 22,6 22,18 17,15"></polygon>
+          </svg>
+          List Video
+        </a>
+        <a id="navRoles" href="/roles.html" class="nav-item active" style="display: none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          Phân Quyền
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span id="sidebarRoleBadge" class="role-chip">Role: ...</span>
+        <button id="logoutBtn" class="btn btn-outline btn-sm" style="width: 100%;">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Mở menu">☰</button>
+          <h1 class="topbar-title">Phân Quyền</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="user-pill">
+            <span id="topbarAvatar" class="avatar">A</span>
+            <span id="topbarUser">Đang tải...</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="kpi-grid" style="margin-bottom: 20px;">
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Tổng tài khoản</span>
+            </div>
+            <div id="countTotalUsers" class="kpi-value">--</div>
+            <div class="kpi-meta">Tài khoản trong bảng users</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Role ADMIN</span>
+            </div>
+            <div id="countAdmins" class="kpi-value" style="color: var(--primary);">--</div>
+            <div class="kpi-meta">Có toàn quyền quản trị &amp; phân quyền</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Role USER</span>
+            </div>
+            <div id="countUsers" class="kpi-value" style="color: var(--success);">--</div>
+            <div class="kpi-meta">Không thấy trang Phân Quyền</div>
+          </div>
+        </section>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Quản lý vai trò tài khoản</h2>
+              <p class="card-subtitle">ADMIN có thể chuyển đổi quyền của tài khoản giữa USER và ADMIN</p>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="toolbar-filters">
+              <input
+                type="text"
+                id="roleSearchInput"
+                class="form-control search-input"
+                placeholder="Tìm kiếm username hoặc email..."
+              />
+              <select id="roleFilterSelect" class="form-control filter-select">
+                <option value="">Tất cả role</option>
+                <option value="ADMIN">ADMIN</option>
+                <option value="USER">USER</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 72px;">id</th>
+                  <th>username</th>
+                  <th>email</th>
+                  <th style="width: 130px;">role hiện tại</th>
+                  <th style="width: 240px;">phân quyền</th>
+                </tr>
+              </thead>
+              <tbody id="rolesTableBody">
+                <tr>
+                  <td colspan="5" class="empty-state">Đang tải danh sách tài khoản...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/roles.js"></script>
+</body>
+</html>

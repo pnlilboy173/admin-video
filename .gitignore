@@ -1,0 +1,6 @@
+node_modules/
+.env
+supabase.txt
+database/*.db
+database/*.db-wal
+database/*.db-shm

@@ -1,0 +1,22 @@
+{
+  "name": "video-admin",
+  "version": "1.0.0",
+  "description": "Website admin quan ly video - HTML, CSS, JavaScript va SQLite (Light Mode)",
+  "main": "server.js",
+  "scripts": {
+    "db:init": "node database/init.js",
+    "db:seed": "node database/seed.js",
+    "db:setup": "node database/init.js && node database/seed.js",
+    "db:supabase-migrate": "node database/supabase_migrate.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.1",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.23.1"
+  }
+}

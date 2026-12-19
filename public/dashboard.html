@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Video Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <polygon points="8,5 19,12 8,19"></polygon>
+          </svg>
+        </span>
+        <span>Video Admin</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="/dashboard.html" class="nav-item active">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          Dashboard
+        </a>
+        <a href="/list-video.html" class="nav-item">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="5" width="15" height="14" rx="2"></rect>
+            <polygon points="17,9 22,6 22,18 17,15"></polygon>
+          </svg>
+          List Video
+        </a>
+        <a id="navRoles" href="/roles.html" class="nav-item" style="display: none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          Phân Quyền
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span id="sidebarRoleBadge" class="role-chip">Role: ...</span>
+        <button id="logoutBtn" class="btn btn-outline btn-sm" style="width: 100%;">Đăng xuất</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Mở menu">☰</button>
+          <h1 class="topbar-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="user-pill">
+            <span id="topbarAvatar" class="avatar">A</span>
+            <span id="topbarUser">Đang tải...</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 3 KPI Cards -->
+        <section class="kpi-grid">
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Tổng số video</span>
+              <span class="kpi-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="5" width="15" height="14" rx="2"></rect>
+                  <polygon points="17,9 22,6 22,18 17,15"></polygon>
+                </svg>
+              </span>
+            </div>
+            <div id="kpiTotalVideos" class="kpi-value">--</div>
+            <div class="kpi-meta">Tổng video hiện có trong SQLite</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Tổng lượt xem</span>
+              <span class="kpi-icon green" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </span>
+            </div>
+            <div id="kpiTotalViews" class="kpi-value">--</div>
+            <div class="kpi-meta">Tổng lượt xem trên tất cả video</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Dung lượng storage</span>
+              <span class="kpi-icon amber" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </span>
+            </div>
+            <div id="kpiStorage" class="kpi-value">--</div>
+            <div>
+              <div class="progress-track">
+                <div id="kpiStorageBar" class="progress-fill" style="width: 0%;"></div>
+              </div>
+              <div id="kpiStorageMeta" class="kpi-meta" style="margin-top: 6px;">Đang tính dung lượng...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts -->
+        <section class="charts-stack">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Top 10 video nhiều lượt xem nhất</h2>
+                <p class="card-subtitle">Biểu đồ cột sắp xếp giảm dần theo lượt xem</p>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="topVideosChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Lượt xem theo thời gian</h2>
+                <p id="trendSubtitle" class="card-subtitle">Thống kê lượt xem 30 ngày gần nhất</p>
+              </div>
+              <div class="toggle-group" role="group" aria-label="Chuyển đổi theo ngày hoặc tháng">
+                <button id="btnRangeDay" class="toggle-btn active" type="button">Theo ngày</button>
+                <button id="btnRangeMonth" class="toggle-btn" type="button">Theo tháng</button>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="viewsTrendChart"></canvas>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
